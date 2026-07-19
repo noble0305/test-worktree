@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>知识库</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --white:#fff;
+  --bg:#f8f9fb;
+  --surface:#fff;
+  --sidebar-bg:#f2f4f8;
+  --border:#e5e8ef;
+  --text-primary:#1e2433;
+  --text-secondary:#6b7280;
+  --text-tertiary:#9ca3af;
+  --accent:#2463eb;
+  --accent-hover:#1d4ed8;
+  --accent-light:#eef3ff;
+  --accent-badge:#dbe8ff;
+  --tag-bg:#eef0f4;
+  --tag-text:#4b5563;
+  --hover-bg:#edf0f5;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.04);
+  --shadow-md:0 4px 12px rgba(0,0,0,.06);
+  --radius-sm:6px;
+  --radius-md:8px;
+  --radius-lg:12px;
+  --sidebar-w:260px;
+  --header-h:56px;
+  --font-sans:Inter,"Noto Sans SC",system-ui,-apple-system,sans-serif;
+}
+html,body{height:100%}
+body{
+  font-family:var(--font-sans);
+  background:var(--bg);
+  color:var(--text-primary);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.5;
+}
+
+/* Layout */
+.app{display:flex;height:100vh;overflow:hidden}
+
+/* Sidebar */
+.sidebar{
+  width:var(--sidebar-w);
+  background:var(--sidebar-bg);
+  border-right:1px solid var(--border);
+  display:flex;flex-direction:column;flex-shrink:0;overflow:hidden;
+}
+.sidebar-header{
+  height:var(--header-h);
+  display:flex;align-items:center;gap:10px;
+  padding:0 16px;
+  border-bottom:1px solid var(--border);
+  flex-shrink:0;
+}
+.sidebar-header .logo{
+  width:28px;height:28px;background:var(--accent);border-radius:var(--radius-sm);
+  display:flex;align-items:center;justify-content:center;color:var(--white);font-size:15px;
+}
+.sidebar-header h1{font-size:15px;font-weight:600;letter-spacing:-.01em}
+.sidebar-nav{padding:12px 8px;overflow-y:auto;flex:1}
+.nav-section{margin-bottom:4px}
+.nav-section-title{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:6px 10px;border-radius:var(--radius-sm);
+  font-size:12px;font-weight:600;color:var(--text-secondary);cursor:pointer;
+  letter-spacing:.03em;text-transform:uppercase;user-select:none;
+}
+.nav-section-title:hover{background:var(--hover-bg)}
+.nav-section-title .chevron{width:14px;height:14px;transition:transform .15s;color:var(--text-tertiary)}
+.nav-section-title .chevron.open{transform:rotate(90deg)}
+.nav-items{display:flex;flex-direction:column;gap:1px}
+.nav-item{
+  display:flex;align-items:center;gap:8px;
+  padding:6px 10px 6px 20px;border-radius:var(--radius-sm);
+  font-size:13px;color:var(--text-secondary);cursor:pointer;text-decoration:none;transition:all .1s;
+}
+.nav-item:hover{background:var(--hover-bg);color:var(--text-primary)}
+.nav-item.active{background:var(--accent-light);color:var(--accent);font-weight:500}
+.nav-item .nav-icon{width:16px;height:16px;flex-shrink:0;opacity:.7}
+.nav-item.active .nav-icon{opacity:1}
+.nav-item .count{
+  margin-left:auto;font-size:11px;color:var(--text-tertiary);background:var(--tag-bg);
+  padding:0 6px;border-radius:10px;line-height:18px;min-width:20px;text-align:center;
+}
+
+/* Main */
+.main{flex:1;display:flex;flex-direction:column;min-width:0;overflow:hidden}
+
+/* Header */
+.header{
+  height:var(--header-h);
+  display:flex;align-items:center;gap:12px;
+  padding:0 24px;
+  border-bottom:1px solid var(--border);
+  background:var(--surface);
+  flex-shrink:0;
+}
+.search-wrap{
+  position:relative;flex:1;max-width:480px;
+}
+.search-wrap svg{
+  position:absolute;left:10px;top:50%;transform:translateY(-50%);
+  width:16px;height:16px;color:var(--text-tertiary);pointer-events:none;
+}
+.search-wrap input{
+  width:100%;height:34px;padding:0 10px 0 32px;
+  border:1px solid var(--border);border-radius:var(--radius-md);
+  background:var(--bg);font-size:13px;font-family:var(--font-sans);
+  color:var(--text-primary);outline:none;transition:all .15s;
+}
+.search-wrap input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(36,99,235,.12)}
+.search-wrap input::placeholder{color:var(--text-tertiary)}
+.header-actions{display:flex;align-items:center;gap:6px;margin-left:auto}
+.icon-btn{
+  width:34px;height:34px;display:flex;align-items:center;justify-content:center;
+  border:none;border-radius:var(--radius-md);background:transparent;
+  color:var(--text-secondary);cursor:pointer;transition:all .1s;
+}
+.icon-btn:hover{background:var(--hover-bg);color:var(--text-primary)}
+.icon-btn svg{width:18px;height:18px}
+.user-avatar{
+  width:30px;height:30px;border-radius:50%;background:var(--accent-light);color:var(--accent);
+  display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;
+  margin-left:4px;cursor:pointer;
+}
+
+/* Content */
+.content{
+  flex:1;overflow-y:auto;padding:28px 32px;
+}
+.page-header{margin-bottom:28px}
+.page-header h2{font-size:22px;font-weight:600;letter-spacing:-.02em}
+.page-header p{font-size:14px;color:var(--text-secondary);margin-top:4px}
+
+/* Featured section */
+.section{display:flex;flex-direction:column;gap:16px;margin-bottom:36px}
+.section-header{display:flex;align-items:center;justify-content:space-between}
+.section-header h3{font-size:15px;font-weight:600;color:var(--text-primary)}
+.section-header a{font-size:13px;color:var(--accent);text-decoration:none;cursor:pointer}
+.section-header a:hover{color:var(--accent-hover)}
+.featured-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:12px;
+}
+.featured-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);
+  padding:20px;cursor:pointer;transition:all .15s;
+  display:flex;flex-direction:column;gap:12px;
+}
+.featured-card:hover{border-color:var(--accent);box-shadow:var(--shadow-md)}
+.featured-card .card-icon{
+  width:36px;height:36px;border-radius:var(--radius-md);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;
+}
+.featured-card .card-icon.blue{background:#eef3ff;color:#2463eb}
+.featured-card .card-icon.green{background:#ecfdf5;color:#059669}
+.featured-card .card-icon.orange{background:#fff7ed;color:#d97706}
+.featured-card .card-icon.purple{background:#f5f3ff;color:#7c3aed}
+.featured-card h4{font-size:14px;font-weight:600;line-height:1.4}
+.featured-card p{font-size:13px;color:var(--text-secondary);line-height:1.5}
+.featured-card .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.featured-card .tags span{
+  font-size:11px;padding:2px 8px;border-radius:10px;
+  background:var(--tag-bg);color:var(--tag-text);
+}
+
+/* Article list */
+.article-list{display:flex;flex-direction:column;gap:2px;margin-top:4px}
+.article-item{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 14px;border-radius:var(--radius-md);
+  cursor:pointer;transition:background .1s;
+  text-decoration:none;color:inherit;
+}
+.article-item:hover{background:var(--hover-bg)}
+.article-item .article-icon{width:32px;height:32px;border-radius:var(--radius-sm);background:var(--accent-light);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.article-item .article-icon svg{width:16px;height:16px;color:var(--accent)}
+.article-item .article-info{min-width:0;flex:1}
+.article-item .article-title{font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.article-item .article-meta{font-size:12px;color:var(--text-tertiary);margin-top:1px}
+.article-item .article-views{font-size:12px;color:var(--text-tertiary);white-space:nowrap}
+
+/* Responsive */
+@media(max-width:768px){
+  .sidebar{display:none}
+  .sidebar.mobile{display:flex;position:fixed;z-index:100;top:0;left:0;height:100%;box-shadow:var(--shadow-md)}
+  .content{padding:20px 16px}
+  .header{padding:0 16px}
+  .featured-grid{grid-template-columns:1fr}
+  .mobile-toggle{display:flex!important}
+}
+@media(min-width:769px){
+  .mobile-toggle{display:none!important}
+}
+@media(max-width:1024px){
+  .featured-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+}
+
+/* Scrollbar */
+.sidebar-nav::-webkit-scrollbar,.content::-webkit-scrollbar{width:4px}
+.sidebar-nav::-webkit-scrollbar-track,.content::-webkit-scrollbar-track{background:transparent}
+.sidebar-nav::-webkit-scrollbar-thumb,.content::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">K</div>
+      <h1>知识库</h1>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section">
+        <div class="nav-section-title" data-section="all">
+          <span>快速访问</span>
+        </div>
+        <div class="nav-items">
+          <a class="nav-item active" href="#" data-id="recent">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>最近更新</span>
+            <span class="count">12</span>
+          </a>
+          <a class="nav-item" href="#" data-id="favorites">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span>我的收藏</span>
+            <span class="count">5</span>
+          </a>
+          <a class="nav-item" href="#" data-id="drafts">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            <span>草稿</span>
+            <span class="count">3</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-title" data-section="categories">
+          <span>分类</span>
+          <svg class="chevron open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+        <div class="nav-items">
+          <a class="nav-item" href="#" data-id="engineering">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            <span>工程实践</span>
+            <span class="count">24</span>
+          </a>
+          <a class="nav-item" href="#" data-id="product">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            <span>产品设计</span>
+            <span class="count">18</span>
+          </a>
+          <a class="nav-item" href="#" data-id="architecture">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            <span>架构设计</span>
+            <span class="count">15</span>
+          </a>
+          <a class="nav-item" href="#" data-id="data">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            <span>数据与AI</span>
+            <span class="count">21</span>
+          </a>
+          <a class="nav-item" href="#" data-id="operations">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span>运维与SRE</span>
+            <span class="count">9</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-title" data-section="tags">
+          <span>标签</span>
+          <svg class="chevron open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+        <div class="nav-items">
+          <a class="nav-item" href="#" data-id="tag-best-practice">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+            <span>最佳实践</span>
+            <span class="count">16</span>
+          </a>
+          <a class="nav-item" href="#" data-id="tag-tutorial">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span>教程</span>
+            <span class="count">11</span>
+          </a>
+          <a class="nav-item" href="#" data-id="tag-reference">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span>参考文档</span>
+            <span class="count">8</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- Main -->
+  <div class="main">
+    <header class="header">
+      <button class="icon-btn mobile-toggle" id="menuToggle" aria-label="打开菜单">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" placeholder="搜索知识库..." aria-label="搜索">
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" aria-label="通知">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        </button>
+        <button class="icon-btn" aria-label="设置">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+        <div class="user-avatar" title="用户">Z</div>
+      </div>
+    </header>
+
+    <main class="content" id="content">
+      <div class="page-header">
+        <h2>最近更新</h2>
+        <p>共 87 篇文档，最后更新于 3 分钟前</p>
+      </div>
+
+      <!-- Featured -->
+      <div class="section">
+        <div class="section-header">
+          <h3>精选推荐</h3>
+          <a href="#">查看全部</a>
+        </div>
+        <div class="featured-grid">
+          <div class="featured-card">
+            <div class="card-icon blue">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <h4>前端性能优化实战指南</h4>
+            <p>从 LCP、CLS 到 INP，系统性梳理 Web 性能优化的核心策略与工具链。</p>
+            <div class="tags">
+              <span>性能优化</span>
+              <span>前端</span>
+            </div>
+          </div>
+          <div class="featured-card">
+            <div class="card-icon green">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </div>
+            <h4>微服务拆分原则与案例</h4>
+            <p>如何合理地拆分微服务？结合真实案例梳理边界划分、数据一致性等关键决策。</p>
+            <div class="tags">
+              <span>架构</span>
+              <span>微服务</span>
+            </div>
+          </div>
+          <div class="featured-card">
+            <div class="card-icon orange">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            </div>
+            <h4>大模型应用开发入门</h4>
+            <p>基于 LLM API 构建应用的完整工作流：Prompt 工程、RAG、Agent 与评估。</p>
+            <div class="tags">
+              <span>AI</span>
+              <span>LLM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent articles -->
+      <div class="section">
+        <div class="section-header">
+          <h3>最新文档</h3>
+          <a href="#">查看全部</a>
+        </div>
+        <div class="article-list">
+          <div class="article-item">
+            <div class="article-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+            <div class="article-info">
+              <div class="article-title">React Server Components 深度解析</div>
+              <div class="article-meta">工程实践 · 王工 · 2 小时前</div>
+            </div>
+            <div class="article-views">2.3k 次阅读</div>
+          </div>
+          <div class="article-item">
+            <div class="article-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+            <div class="article-info">
+              <div class="article-title">Kubernetes 生产环境最佳实践</div>
+              <div class="article-meta">运维与SRE · 李工 · 昨天 15:30</div>
+            </div>
+            <div class="article-views">1.8k 次阅读</div>
+          </div>
+          <div class="article-item">
+            <div class="article-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+            <div class="article-info">
+              <div class="article-title">设计系统搭建与实践——从 Tokens 到组件</div>
+              <div class="article-meta">产品设计 · 张工 · 前天 09:15</div>
+            </div>
+            <div class="article-views">3.1k 次阅读</div>
+          </div>
+          <div class="article-item">
+            <div class="article-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+            <div class="article-info">
+              <div class="article-title">PostgreSQL 查询优化：从慢 SQL 到毫秒级响应</div>
+              <div class="article-meta">数据与AI · 赵工 · 上周五 14:20</div>
+            </div>
+            <div class="article-views">4.2k 次阅读</div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+// Mobile sidebar toggle
+const sidebar = document.getElementById('sidebar');
+const toggle = document.getElementById('menuToggle');
+toggle?.addEventListener('click', () => {
+  sidebar.classList.toggle('mobile');
+});
+
+// Close sidebar on nav click (mobile)
+document.querySelectorAll('.nav-item').forEach(item => {
+  item.addEventListener('click', (e) => {
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    item.classList.add('active');
+    if (window.innerWidth <= 768) {
+      sidebar.classList.remove('mobile');
+    }
+  });
+});
+
+// Section collapse
+document.querySelectorAll('.nav-section-title').forEach(title => {
+  title.addEventListener('click', () => {
+    const items = title.nextElementSibling;
+    if (items && items.classList.contains('nav-items')) {
+      const isHidden = items.style.display === 'none';
+      items.style.display = isHidden ? 'flex' : 'none';
+      const chevron = title.querySelector('.chevron');
+      if (chevron) chevron.classList.toggle('open', isHidden);
+    }
+  });
+});
+
+// Search placeholder interactivity
+const searchInput = document.querySelector('.search-wrap input');
+searchInput?.addEventListener('input', function() {
+  const query = this.value.trim().toLowerCase();
+  const articles = document.querySelectorAll('.article-item');
+  if (query.length === 0) {
+    articles.forEach(a => a.style.display = 'flex');
+    return;
+  }
+  articles.forEach(a => {
+    const title = a.querySelector('.article-title')?.textContent?.toLowerCase() || '';
+    const meta = a.querySelector('.article-meta')?.textContent?.toLowerCase() || '';
+    a.style.display = title.includes(query) || meta.includes(query) ? 'flex' : 'none';
+  });
+});
+</script>
+</body>
+</html>
