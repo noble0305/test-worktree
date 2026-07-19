@@ -3,35 +3,34 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>知识库</title>
+<title>DocHub · 知识库</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&family=Noto+Sans+SC:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --white:#fff;
-  --bg:#f8f9fb;
-  --surface:#fff;
-  --sidebar-bg:#f2f4f8;
-  --border:#e5e8ef;
-  --text-primary:#1e2433;
-  --text-secondary:#6b7280;
-  --text-tertiary:#9ca3af;
-  --accent:#2463eb;
-  --accent-hover:#1d4ed8;
-  --accent-light:#eef3ff;
-  --accent-badge:#dbe8ff;
-  --tag-bg:#eef0f4;
-  --tag-text:#4b5563;
-  --hover-bg:#edf0f5;
-  --shadow-sm:0 1px 2px rgba(0,0,0,.04);
-  --shadow-md:0 4px 12px rgba(0,0,0,.06);
+  --bg:#0f1117;
+  --surface:#1a1d27;
+  --surface-hover:#242837;
+  --surface-card:#1e2230;
+  --border:#2a2e3e;
+  --text-primary:#e4e7ee;
+  --text-secondary:#8b90a0;
+  --text-tertiary:#5c6172;
+  --accent:#f59e0b;
+  --accent-hover:#d97706;
+  --accent-light:rgba(245,158,11,.12);
+  --accent-glow:rgba(245,158,11,.06);
+  --green:#22c55e;
+  --blue:#3b82f6;
+  --purple:#a855f7;
+  --rose:#f43f5e;
   --radius-sm:6px;
-  --radius-md:8px;
-  --radius-lg:12px;
-  --sidebar-w:260px;
-  --header-h:56px;
+  --radius-md:10px;
+  --radius-lg:14px;
+  --shadow-card:0 2px 12px rgba(0,0,0,.2);
   --font-sans:Inter,"Noto Sans SC",system-ui,-apple-system,sans-serif;
+  --font-mono:"JetBrains Mono",monospace;
 }
 html,body{height:100%}
 body{
@@ -44,436 +43,486 @@ body{
 }
 
 /* Layout */
-.app{display:flex;height:100vh;overflow:hidden}
+.app{display:flex;flex-direction:column;height:100vh;overflow:hidden}
 
-/* Sidebar */
-.sidebar{
-  width:var(--sidebar-w);
-  background:var(--sidebar-bg);
-  border-right:1px solid var(--border);
-  display:flex;flex-direction:column;flex-shrink:0;overflow:hidden;
-}
-.sidebar-header{
-  height:var(--header-h);
-  display:flex;align-items:center;gap:10px;
-  padding:0 16px;
-  border-bottom:1px solid var(--border);
-  flex-shrink:0;
-}
-.sidebar-header .logo{
-  width:28px;height:28px;background:var(--accent);border-radius:var(--radius-sm);
-  display:flex;align-items:center;justify-content:center;color:var(--white);font-size:15px;
-}
-.sidebar-header h1{font-size:15px;font-weight:600;letter-spacing:-.01em}
-.sidebar-nav{padding:12px 8px;overflow-y:auto;flex:1}
-.nav-section{margin-bottom:4px}
-.nav-section-title{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:6px 10px;border-radius:var(--radius-sm);
-  font-size:12px;font-weight:600;color:var(--text-secondary);cursor:pointer;
-  letter-spacing:.03em;text-transform:uppercase;user-select:none;
-}
-.nav-section-title:hover{background:var(--hover-bg)}
-.nav-section-title .chevron{width:14px;height:14px;transition:transform .15s;color:var(--text-tertiary)}
-.nav-section-title .chevron.open{transform:rotate(90deg)}
-.nav-items{display:flex;flex-direction:column;gap:1px}
-.nav-item{
-  display:flex;align-items:center;gap:8px;
-  padding:6px 10px 6px 20px;border-radius:var(--radius-sm);
-  font-size:13px;color:var(--text-secondary);cursor:pointer;text-decoration:none;transition:all .1s;
-}
-.nav-item:hover{background:var(--hover-bg);color:var(--text-primary)}
-.nav-item.active{background:var(--accent-light);color:var(--accent);font-weight:500}
-.nav-item .nav-icon{width:16px;height:16px;flex-shrink:0;opacity:.7}
-.nav-item.active .nav-icon{opacity:1}
-.nav-item .count{
-  margin-left:auto;font-size:11px;color:var(--text-tertiary);background:var(--tag-bg);
-  padding:0 6px;border-radius:10px;line-height:18px;min-width:20px;text-align:center;
-}
-
-/* Main */
-.main{flex:1;display:flex;flex-direction:column;min-width:0;overflow:hidden}
-
-/* Header */
-.header{
-  height:var(--header-h);
-  display:flex;align-items:center;gap:12px;
-  padding:0 24px;
+/* Top Nav */
+.topbar{
+  display:flex;align-items:center;gap:16px;
+  height:56px;padding:0 24px;
   border-bottom:1px solid var(--border);
   background:var(--surface);
   flex-shrink:0;
 }
-.search-wrap{
-  position:relative;flex:1;max-width:480px;
+.topbar-brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.topbar-brand .logo{
+  width:28px;height:28px;border-radius:var(--radius-sm);
+  background:linear-gradient(135deg,var(--accent),#f97316);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-mono);font-size:13px;font-weight:600;
+  color:#0f1117;
 }
-.search-wrap svg{
-  position:absolute;left:10px;top:50%;transform:translateY(-50%);
-  width:16px;height:16px;color:var(--text-tertiary);pointer-events:none;
+.topbar-brand h1{font-size:15px;font-weight:600;letter-spacing:-.01em}
+.topbar-nav{display:flex;align-items:center;gap:2px;margin-left:24px}
+.topbar-nav a{
+  padding:6px 12px;border-radius:var(--radius-sm);
+  font-size:13px;color:var(--text-secondary);text-decoration:none;transition:all .12s;
+  white-space:nowrap;
 }
-.search-wrap input{
-  width:100%;height:34px;padding:0 10px 0 32px;
-  border:1px solid var(--border);border-radius:var(--radius-md);
-  background:var(--bg);font-size:13px;font-family:var(--font-sans);
-  color:var(--text-primary);outline:none;transition:all .15s;
-}
-.search-wrap input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(36,99,235,.12)}
-.search-wrap input::placeholder{color:var(--text-tertiary)}
-.header-actions{display:flex;align-items:center;gap:6px;margin-left:auto}
+.topbar-nav a:hover{color:var(--text-primary);background:var(--surface-hover)}
+.topbar-nav a.active{color:var(--accent);background:var(--accent-light);font-weight:500}
+.topbar-actions{display:flex;align-items:center;gap:6px;margin-left:auto}
 .icon-btn{
   width:34px;height:34px;display:flex;align-items:center;justify-content:center;
   border:none;border-radius:var(--radius-md);background:transparent;
-  color:var(--text-secondary);cursor:pointer;transition:all .1s;
+  color:var(--text-secondary);cursor:pointer;transition:all .12s;
 }
-.icon-btn:hover{background:var(--hover-bg);color:var(--text-primary)}
+.icon-btn:hover{background:var(--surface-hover);color:var(--text-primary)}
 .icon-btn svg{width:18px;height:18px}
 .user-avatar{
-  width:30px;height:30px;border-radius:50%;background:var(--accent-light);color:var(--accent);
-  display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;
+  width:30px;height:30px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),#f97316);
+  color:#0f1117;font-size:12px;font-weight:600;
+  display:flex;align-items:center;justify-content:center;
   margin-left:4px;cursor:pointer;
 }
 
-/* Content */
-.content{
-  flex:1;overflow-y:auto;padding:28px 32px;
+/* Search */
+.search-box{
+  position:relative;flex:1;max-width:400px;
 }
-.page-header{margin-bottom:28px}
-.page-header h2{font-size:22px;font-weight:600;letter-spacing:-.02em}
-.page-header p{font-size:14px;color:var(--text-secondary);margin-top:4px}
+.search-box svg{
+  position:absolute;left:12px;top:50%;transform:translateY(-50%);
+  width:16px;height:16px;color:var(--text-tertiary);pointer-events:none;
+}
+.search-box input{
+  width:100%;height:34px;padding:0 12px 0 36px;
+  border:1px solid var(--border);border-radius:999px;
+  background:var(--bg);font-size:13px;font-family:var(--font-sans);
+  color:var(--text-primary);outline:none;transition:all .15s;
+}
+.search-box input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+.search-box input::placeholder{color:var(--text-tertiary)}
+.search-box .kbd{
+  position:absolute;right:10px;top:50%;transform:translateY(-50%);
+  display:flex;align-items:center;gap:3px;
+  font-family:var(--font-mono);font-size:10px;color:var(--text-tertiary);
+  background:var(--surface-hover);padding:2px 6px;border-radius:4px;
+  pointer-events:none;
+}
 
-/* Featured section */
-.section{display:flex;flex-direction:column;gap:16px;margin-bottom:36px}
-.section-header{display:flex;align-items:center;justify-content:space-between}
-.section-header h3{font-size:15px;font-weight:600;color:var(--text-primary)}
-.section-header a{font-size:13px;color:var(--accent);text-decoration:none;cursor:pointer}
+/* Main scrollable */
+.viewport{flex:1;overflow-y:auto}
+.container{max-width:1200px;margin:0 auto;padding:36px 24px 48px}
+
+/* Hero section */
+.hero{
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  background:linear-gradient(135deg,var(--surface-card),var(--surface));
+  border:1px solid var(--border);
+  border-radius:var(--radius-lg);
+  padding:28px 32px;
+  margin-bottom:36px;
+}
+.hero-left{display:flex;flex-direction:column;gap:8px}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11px;font-weight:600;color:var(--accent);
+  background:var(--accent-light);padding:4px 10px;border-radius:999px;
+  width:fit-content;
+}
+.hero-left h2{font-size:24px;font-weight:700;letter-spacing:-.03em}
+.hero-left p{font-size:14px;color:var(--text-secondary);max-width:520px}
+.hero-right{display:flex;gap:24px;flex-shrink:0}
+.hero-stat{text-align:center}
+.hero-stat .num{font-size:20px;font-weight:700;color:var(--text-primary)}
+.hero-stat .label{font-size:12px;color:var(--text-tertiary);margin-top:2px}
+
+/* Section */
+.section{margin-bottom:36px}
+.section-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:16px;
+}
+.section-header h3{font-size:14px;font-weight:600;color:var(--text-primary);letter-spacing:.01em}
+.section-header a{font-size:13px;color:var(--accent);text-decoration:none;cursor:pointer;transition:color .12s}
 .section-header a:hover{color:var(--accent-hover)}
-.featured-grid{
+
+/* Category pills */
+.category-pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:28px}
+.category-pill{
+  padding:6px 16px;border-radius:999px;
+  font-size:13px;color:var(--text-secondary);
+  background:var(--surface);border:1px solid var(--border);
+  cursor:pointer;transition:all .12s;text-decoration:none;
+}
+.category-pill:hover{background:var(--surface-hover);color:var(--text-primary);border-color:var(--accent)}
+.category-pill.active{background:var(--accent-light);color:var(--accent);border-color:var(--accent);font-weight:500}
+
+/* Featured doc */
+.featured-doc{
+  display:flex;align-items:flex-start;gap:24px;
+  background:var(--surface-card);border:1px solid var(--border);
+  border-radius:var(--radius-lg);padding:24px;
+  cursor:pointer;transition:all .2s;margin-bottom:24px;
+}
+.featured-doc:hover{border-color:var(--accent);box-shadow:0 4px 20px var(--accent-glow)}
+.featured-doc .doc-cover{
+  width:120px;height:80px;border-radius:var(--radius-md);flex-shrink:0;
+  background:linear-gradient(135deg,#312e81,#4338ca);
+  display:flex;align-items:center;justify-content:center;
+  font-size:28px;
+}
+.featured-doc .doc-body{flex:1;min-width:0}
+.featured-doc .doc-tag{
+  display:inline-block;font-size:11px;font-weight:600;
+  color:var(--accent);background:var(--accent-light);
+  padding:2px 8px;border-radius:4px;margin-bottom:6px;
+}
+.featured-doc .doc-body h4{font-size:16px;font-weight:600;margin-bottom:4px}
+.featured-doc .doc-body p{font-size:13px;color:var(--text-secondary);line-height:1.6}
+.featured-doc .doc-meta{
+  display:flex;align-items:center;gap:12px;margin-top:10px;
+  font-size:12px;color:var(--text-tertiary);
+}
+
+/* Doc grid */
+.doc-grid{
   display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
   gap:12px;
 }
-.featured-card{
-  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);
-  padding:20px;cursor:pointer;transition:all .15s;
-  display:flex;flex-direction:column;gap:12px;
+.doc-card{
+  background:var(--surface-card);border:1px solid var(--border);
+  border-radius:var(--radius-lg);padding:20px;
+  cursor:pointer;transition:all .15s;
+  display:flex;flex-direction:column;gap:10px;
 }
-.featured-card:hover{border-color:var(--accent);box-shadow:var(--shadow-md)}
-.featured-card .card-icon{
-  width:36px;height:36px;border-radius:var(--radius-md);
+.doc-card:hover{border-color:var(--accent);transform:translateY(-1px);box-shadow:var(--shadow-card)}
+.doc-card .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.doc-card .card-icon{
+  width:32px;height:32px;border-radius:var(--radius-sm);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:16px;
+}
+.doc-card .card-icon.code{background:rgba(59,130,246,.15);color:var(--blue)}
+.doc-card .card-icon.arch{background:rgba(245,158,11,.15);color:var(--accent)}
+.doc-card .card-icon.db{background:rgba(34,197,94,.15);color:var(--green)}
+.doc-card .card-icon.ml{background:rgba(168,85,247,.15);color:var(--purple)}
+.doc-card .card-icon.ops{background:rgba(244,63,94,.15);color:var(--rose)}
+.doc-card .card-reading{font-size:11px;color:var(--text-tertiary);white-space:nowrap}
+.doc-card h5{font-size:14px;font-weight:600;line-height:1.4}
+.doc-card p{font-size:13px;color:var(--text-secondary);line-height:1.5}
+.doc-card .card-footer{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  margin-top:auto;padding-top:8px;border-top:1px solid var(--border);
+}
+.doc-card .card-footer .author{
+  font-size:12px;color:var(--text-tertiary);
+  display:flex;align-items:center;gap:6px;
+}
+.doc-card .card-footer .author-avatar{
+  width:20px;height:20px;border-radius:50%;
+  font-size:9px;font-weight:600;
   display:flex;align-items:center;justify-content:center;
-  font-size:18px;
+  background:var(--surface-hover);color:var(--text-secondary);
 }
-.featured-card .card-icon.blue{background:#eef3ff;color:#2463eb}
-.featured-card .card-icon.green{background:#ecfdf5;color:#059669}
-.featured-card .card-icon.orange{background:#fff7ed;color:#d97706}
-.featured-card .card-icon.purple{background:#f5f3ff;color:#7c3aed}
-.featured-card h4{font-size:14px;font-weight:600;line-height:1.4}
-.featured-card p{font-size:13px;color:var(--text-secondary);line-height:1.5}
-.featured-card .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
-.featured-card .tags span{
-  font-size:11px;padding:2px 8px;border-radius:10px;
-  background:var(--tag-bg);color:var(--tag-text);
+.doc-card .card-footer .date{font-size:11px;color:var(--text-tertiary);margin-left:auto}
+.doc-card .difficulty{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:11px;padding:2px 8px;border-radius:4px;
 }
+.difficulty.beginner{background:rgba(34,197,94,.12);color:var(--green)}
+.difficulty.intermediate{background:rgba(245,158,11,.12);color:var(--accent)}
+.difficulty.advanced{background:rgba(244,63,94,.12);color:var(--rose)}
 
-/* Article list */
-.article-list{display:flex;flex-direction:column;gap:2px;margin-top:4px}
-.article-item{
+/* Activity timeline */
+.timeline{display:flex;flex-direction:column;gap:4px}
+.timeline-item{
   display:flex;align-items:center;gap:12px;
   padding:10px 14px;border-radius:var(--radius-md);
   cursor:pointer;transition:background .1s;
-  text-decoration:none;color:inherit;
 }
-.article-item:hover{background:var(--hover-bg)}
-.article-item .article-icon{width:32px;height:32px;border-radius:var(--radius-sm);background:var(--accent-light);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.article-item .article-icon svg{width:16px;height:16px;color:var(--accent)}
-.article-item .article-info{min-width:0;flex:1}
-.article-item .article-title{font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.article-item .article-meta{font-size:12px;color:var(--text-tertiary);margin-top:1px}
-.article-item .article-views{font-size:12px;color:var(--text-tertiary);white-space:nowrap}
+.timeline-item:hover{background:var(--surface-hover)}
+.timeline-item .tl-dot{
+  width:8px;height:8px;border-radius:50%;flex-shrink:0;
+}
+.timeline-item .tl-dot.update{background:var(--blue)}
+.timeline-item .tl-dot.new{background:var(--green)}
+.timeline-item .tl-dot.edit{background:var(--accent)}
+.timeline-item .tl-title{font-size:13px;font-weight:500;min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.timeline-item .tl-meta{font-size:12px;color:var(--text-tertiary);white-space:nowrap}
+
+/* Scrollbar */
+.viewport::-webkit-scrollbar{width:6px}
+.viewport::-webkit-scrollbar-track{background:transparent}
+.viewport::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+.viewport::-webkit-scrollbar-thumb:hover{background:var(--text-tertiary)}
 
 /* Responsive */
 @media(max-width:768px){
-  .sidebar{display:none}
-  .sidebar.mobile{display:flex;position:fixed;z-index:100;top:0;left:0;height:100%;box-shadow:var(--shadow-md)}
-  .content{padding:20px 16px}
-  .header{padding:0 16px}
-  .featured-grid{grid-template-columns:1fr}
-  .mobile-toggle{display:flex!important}
-}
-@media(min-width:769px){
-  .mobile-toggle{display:none!important}
+  .topbar-nav{display:none}
+  .hero{flex-direction:column;text-align:center;padding:24px 20px}
+  .hero-badge{margin:0 auto}
+  .hero-left p{margin:0 auto}
+  .hero-right{gap:16px}
+  .featured-doc{flex-direction:column}
+  .featured-doc .doc-cover{width:100%;height:100px}
+  .doc-grid{grid-template-columns:1fr}
+  .container{padding:24px 16px 48px}
+  .topbar{padding:0 16px}
+  .search-box .kbd{display:none}
 }
 @media(max-width:1024px){
-  .featured-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+  .doc-grid{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
 }
-
-/* Scrollbar */
-.sidebar-nav::-webkit-scrollbar,.content::-webkit-scrollbar{width:4px}
-.sidebar-nav::-webkit-scrollbar-track,.content::-webkit-scrollbar-track{background:transparent}
-.sidebar-nav::-webkit-scrollbar-thumb,.content::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
 </style>
 </head>
 <body>
-<div class="app" id="app">
+<div class="app">
 
-  <!-- Sidebar -->
-  <aside class="sidebar" id="sidebar">
-    <div class="sidebar-header">
-      <div class="logo">K</div>
-      <h1>知识库</h1>
+  <!-- Top bar -->
+  <header class="topbar">
+    <div class="topbar-brand">
+      <div class="logo">D</div>
+      <h1>DocHub</h1>
     </div>
-    <nav class="sidebar-nav">
-      <div class="nav-section">
-        <div class="nav-section-title" data-section="all">
-          <span>快速访问</span>
-        </div>
-        <div class="nav-items">
-          <a class="nav-item active" href="#" data-id="recent">
-            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            <span>最近更新</span>
-            <span class="count">12</span>
-          </a>
-          <a class="nav-item" href="#" data-id="favorites">
-            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            <span>我的收藏</span>
-            <span class="count">5</span>
-          </a>
-          <a class="nav-item" href="#" data-id="drafts">
-            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-            <span>草稿</span>
-            <span class="count">3</span>
-          </a>
-        </div>
-      </div>
-
-      <div class="nav-section">
-        <div class="nav-section-title" data-section="categories">
-          <span>分类</span>
-          <svg class="chevron open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-        </div>
-        <div class="nav-items">
-          <a class="nav-item" href="#" data-id="engineering">
-            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-            <span>工程实践</span>
-            <span class="count">24</span>
-          </a>
-          <a class="nav-item" href="#" data-id="product">
-            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-            <span>产品设计</span>
-            <span class="count">18</span>
-          </a>
-          <a class="nav-item" href="#" data-id="architecture">
-            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-            <span>架构设计</span>
-            <span class="count">15</span>
-          </a>
-          <a class="nav-item" href="#" data-id="data">
-            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
-            <span>数据与AI</span>
-            <span class="count">21</span>
-          </a>
-          <a class="nav-item" href="#" data-id="operations">
-            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-            <span>运维与SRE</span>
-            <span class="count">9</span>
-          </a>
-        </div>
-      </div>
-
-      <div class="nav-section">
-        <div class="nav-section-title" data-section="tags">
-          <span>标签</span>
-          <svg class="chevron open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-        </div>
-        <div class="nav-items">
-          <a class="nav-item" href="#" data-id="tag-best-practice">
-            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
-            <span>最佳实践</span>
-            <span class="count">16</span>
-          </a>
-          <a class="nav-item" href="#" data-id="tag-tutorial">
-            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-            <span>教程</span>
-            <span class="count">11</span>
-          </a>
-          <a class="nav-item" href="#" data-id="tag-reference">
-            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-            <span>参考文档</span>
-            <span class="count">8</span>
-          </a>
-        </div>
-      </div>
+    <nav class="topbar-nav">
+      <a href="#" class="active">首页</a>
+      <a href="#">文档</a>
+      <a href="#">专栏</a>
+      <a href="#">百科</a>
+      <a href="#">社区</a>
     </nav>
-  </aside>
-
-  <!-- Main -->
-  <div class="main">
-    <header class="header">
-      <button class="icon-btn mobile-toggle" id="menuToggle" aria-label="打开菜单">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="search" placeholder="搜索文档、标签、作者..." aria-label="搜索">
+      <span class="kbd">⌘K</span>
+    </div>
+    <div class="topbar-actions">
+      <button class="icon-btn" aria-label="收藏">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
       </button>
-      <div class="search-wrap">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="search" placeholder="搜索知识库..." aria-label="搜索">
-      </div>
-      <div class="header-actions">
-        <button class="icon-btn" aria-label="通知">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-        </button>
-        <button class="icon-btn" aria-label="设置">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        </button>
-        <div class="user-avatar" title="用户">Z</div>
-      </div>
-    </header>
+      <button class="icon-btn" aria-label="通知">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      </button>
+      <button class="icon-btn" aria-label="创建文档">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+      <div class="user-avatar" title="用户">W</div>
+    </div>
+  </header>
 
-    <main class="content" id="content">
-      <div class="page-header">
-        <h2>最近更新</h2>
-        <p>共 87 篇文档，最后更新于 3 分钟前</p>
+  <!-- Content -->
+  <div class="viewport">
+    <div class="container">
+
+      <!-- Hero -->
+      <div class="hero">
+        <div class="hero-left">
+          <span class="hero-badge">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            今日更新 5 篇
+          </span>
+          <h2>技术知识库</h2>
+          <p>工程、架构、数据、AI——团队沉淀的技术文档与最佳实践，全部汇集于此。</p>
+        </div>
+        <div class="hero-right">
+          <div class="hero-stat"><div class="num">247</div><div class="label">文档</div></div>
+          <div class="hero-stat"><div class="num">38</div><div class="label">专栏</div></div>
+          <div class="hero-stat"><div class="num">16</div><div class="label">贡献者</div></div>
+        </div>
+      </div>
+
+      <!-- Category pills -->
+      <div class="category-pills">
+        <a href="#" class="category-pill active">全部</a>
+        <a href="#" class="category-pill">前端</a>
+        <a href="#" class="category-pill">后端</a>
+        <a href="#" class="category-pill">架构</a>
+        <a href="#" class="category-pill">数据</a>
+        <a href="#" class="category-pill">AI/ML</a>
+        <a href="#" class="category-pill">运维</a>
+        <a href="#" class="category-pill">安全</a>
+        <a href="#" class="category-pill">设计</a>
+        <a href="#" class="category-pill">管理</a>
       </div>
 
       <!-- Featured -->
       <div class="section">
         <div class="section-header">
-          <h3>精选推荐</h3>
-          <a href="#">查看全部</a>
+          <h3>🔥 编辑精选</h3>
+          <a href="#">浏览全部 →</a>
         </div>
-        <div class="featured-grid">
-          <div class="featured-card">
-            <div class="card-icon blue">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-            </div>
-            <h4>前端性能优化实战指南</h4>
-            <p>从 LCP、CLS 到 INP，系统性梳理 Web 性能优化的核心策略与工具链。</p>
-            <div class="tags">
-              <span>性能优化</span>
-              <span>前端</span>
-            </div>
-          </div>
-          <div class="featured-card">
-            <div class="card-icon green">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-            </div>
-            <h4>微服务拆分原则与案例</h4>
-            <p>如何合理地拆分微服务？结合真实案例梳理边界划分、数据一致性等关键决策。</p>
-            <div class="tags">
-              <span>架构</span>
-              <span>微服务</span>
-            </div>
-          </div>
-          <div class="featured-card">
-            <div class="card-icon orange">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
-            </div>
-            <h4>大模型应用开发入门</h4>
-            <p>基于 LLM API 构建应用的完整工作流：Prompt 工程、RAG、Agent 与评估。</p>
-            <div class="tags">
-              <span>AI</span>
-              <span>LLM</span>
+        <div class="featured-doc">
+          <div class="doc-cover">⚡</div>
+          <div class="doc-body">
+            <span class="doc-tag">架构设计</span>
+            <h4>从单体到服务网格：过去十年的架构演进全景</h4>
+            <p>一篇万字长文，系统回顾 2015-2025 年间软件架构的关键转折——从单体应用、SOA、微服务到服务网格和无服务器架构，每个阶段的决策逻辑、收益与代价。</p>
+            <div class="doc-meta">
+              <span>张老师</span>
+              <span>·</span>
+              <span>45 分钟阅读</span>
+              <span>·</span>
+              <span>8.2k 次阅读</span>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Recent articles -->
+      <!-- Doc grid -->
       <div class="section">
         <div class="section-header">
-          <h3>最新文档</h3>
-          <a href="#">查看全部</a>
+          <h3>📄 最近更新</h3>
+          <a href="#">查看全部 →</a>
         </div>
-        <div class="article-list">
-          <div class="article-item">
-            <div class="article-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <div class="doc-grid">
+          <div class="doc-card">
+            <div class="card-top">
+              <div class="card-icon code">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </div>
+              <span class="card-reading">12 min</span>
             </div>
-            <div class="article-info">
-              <div class="article-title">React Server Components 深度解析</div>
-              <div class="article-meta">工程实践 · 王工 · 2 小时前</div>
+            <h5>React Server Components 深度解析</h5>
+            <p>从 RSC 的渲染模型、数据获取模式到与 Suspense 的协同，结合实际案例拆解。</p>
+            <div class="card-footer">
+              <div class="author"><div class="author-avatar">王</div>王小明</div>
+              <span class="date">2 小时前</span>
             </div>
-            <div class="article-views">2.3k 次阅读</div>
           </div>
-          <div class="article-item">
-            <div class="article-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <div class="doc-card">
+            <div class="card-top">
+              <div class="card-icon arch">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              </div>
+              <span class="card-reading">8 min</span>
             </div>
-            <div class="article-info">
-              <div class="article-title">Kubernetes 生产环境最佳实践</div>
-              <div class="article-meta">运维与SRE · 李工 · 昨天 15:30</div>
+            <h5>Kubernetes 生产环境最佳实践</h5>
+            <p>资源配额、Pod 优先级、HPA 配置策略与集群安全加固的实操指南。</p>
+            <div class="card-footer">
+              <div class="author"><div class="author-avatar">李</div>李工</div>
+              <span class="date">昨天 15:30</span>
             </div>
-            <div class="article-views">1.8k 次阅读</div>
           </div>
-          <div class="article-item">
-            <div class="article-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <div class="doc-card">
+            <div class="card-top">
+              <div class="card-icon db">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+              </div>
+              <span class="card-reading">15 min</span>
             </div>
-            <div class="article-info">
-              <div class="article-title">设计系统搭建与实践——从 Tokens 到组件</div>
-              <div class="article-meta">产品设计 · 张工 · 前天 09:15</div>
+            <h5>PostgreSQL 查询优化：从慢 SQL 到毫秒级响应</h5>
+            <p>执行计划解读、索引策略、分区表与连接池调优，附真实案例。</p>
+            <div class="card-footer">
+              <div class="author"><div class="author-avatar">赵</div>赵老师</div>
+              <span class="date">上周五 14:20</span>
             </div>
-            <div class="article-views">3.1k 次阅读</div>
           </div>
-          <div class="article-item">
-            <div class="article-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <div class="doc-card">
+            <div class="card-top">
+              <div class="card-icon ml">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg>
+              </div>
+              <span class="card-reading">20 min</span>
             </div>
-            <div class="article-info">
-              <div class="article-title">PostgreSQL 查询优化：从慢 SQL 到毫秒级响应</div>
-              <div class="article-meta">数据与AI · 赵工 · 上周五 14:20</div>
+            <h5>大模型 RAG 系统搭建实战</h5>
+            <p>从文档解析、向量化、检索重排到生成增强，完整落地方案。</p>
+            <div class="card-footer">
+              <div class="author"><div class="author-avatar">陈</div>陈博士</div>
+              <span class="date">3 天前</span>
             </div>
-            <div class="article-views">4.2k 次阅读</div>
+          </div>
+          <div class="doc-card">
+            <div class="card-top">
+              <div class="card-icon code">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </div>
+              <span class="card-reading">10 min</span>
+            </div>
+            <h5>设计系统搭建：从 Tokens 到组件库</h5>
+            <p>设计 Token 的命名规范、主题化方案，以及如何与组件代码保持同步。</p>
+            <div class="card-footer">
+              <div class="author"><div class="author-avatar">张</div>张设计</div>
+              <span class="date">5 天前</span>
+            </div>
+          </div>
+          <div class="doc-card">
+            <div class="card-top">
+              <div class="card-icon ops">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              </div>
+              <span class="card-reading">6 min</span>
+            </div>
+            <h5>可观测性三支柱落地指南</h5>
+            <p>Metrics、Logs、Traces 的选型、采集与关联分析，基于 OpenTelemetry。</p>
+            <div class="card-footer">
+              <div class="author"><div class="author-avatar">刘</div>刘工</div>
+              <span class="date">6 天前</span>
+            </div>
           </div>
         </div>
       </div>
-    </main>
+
+      <!-- Activity -->
+      <div class="section">
+        <div class="section-header">
+          <h3>📌 最近动态</h3>
+          <a href="#">更多 →</a>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="tl-dot new"></div>
+            <span class="tl-title">前端性能优化实战指南</span>
+            <span class="tl-meta">王小明 创建 · 10 分钟前</span>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-dot edit"></div>
+            <span class="tl-title">微服务拆分原则与案例</span>
+            <span class="tl-meta">张老师 编辑 · 42 分钟前</span>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-dot update"></div>
+            <span class="tl-title">PostgreSQL 查询优化指南</span>
+            <span class="tl-meta">赵老师 更新 · 2 小时前</span>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-dot new"></div>
+            <span class="tl-title">AI Agent 设计模式入门</span>
+            <span class="tl-meta">陈博士 创建 · 4 小时前</span>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
 <script>
-// Mobile sidebar toggle
-const sidebar = document.getElementById('sidebar');
-const toggle = document.getElementById('menuToggle');
-toggle?.addEventListener('click', () => {
-  sidebar.classList.toggle('mobile');
-});
-
-// Close sidebar on nav click (mobile)
-document.querySelectorAll('.nav-item').forEach(item => {
-  item.addEventListener('click', (e) => {
-    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-    item.classList.add('active');
-    if (window.innerWidth <= 768) {
-      sidebar.classList.remove('mobile');
-    }
+// Category pill toggle
+document.querySelectorAll('.category-pill').forEach(pill => {
+  pill.addEventListener('click', (e) => {
+    e.preventDefault();
+    document.querySelectorAll('.category-pill').forEach(p => p.classList.remove('active'));
+    pill.classList.add('active');
   });
 });
 
-// Section collapse
-document.querySelectorAll('.nav-section-title').forEach(title => {
-  title.addEventListener('click', () => {
-    const items = title.nextElementSibling;
-    if (items && items.classList.contains('nav-items')) {
-      const isHidden = items.style.display === 'none';
-      items.style.display = isHidden ? 'flex' : 'none';
-      const chevron = title.querySelector('.chevron');
-      if (chevron) chevron.classList.toggle('open', isHidden);
-    }
-  });
-});
-
-// Search placeholder interactivity
-const searchInput = document.querySelector('.search-wrap input');
+// Search placeholder
+const searchInput = document.querySelector('.search-box input');
 searchInput?.addEventListener('input', function() {
-  const query = this.value.trim().toLowerCase();
-  const articles = document.querySelectorAll('.article-item');
-  if (query.length === 0) {
-    articles.forEach(a => a.style.display = 'flex');
-    return;
-  }
-  articles.forEach(a => {
-    const title = a.querySelector('.article-title')?.textContent?.toLowerCase() || '';
-    const meta = a.querySelector('.article-meta')?.textContent?.toLowerCase() || '';
-    a.style.display = title.includes(query) || meta.includes(query) ? 'flex' : 'none';
+  const q = this.value.trim().toLowerCase();
+  document.querySelectorAll('.doc-card').forEach(card => {
+    const title = card.querySelector('h5')?.textContent?.toLowerCase() || '';
+    const desc = card.querySelector('p')?.textContent?.toLowerCase() || '';
+    card.style.display = (q.length === 0 || title.includes(q) || desc.includes(q)) ? 'flex' : 'none';
   });
+});
+
+// Keyboard shortcut hint
+document.addEventListener('keydown', (e) => {
+  if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+    e.preventDefault();
+    searchInput?.focus();
+  }
 });
 </script>
 </body>
